@@ -6,7 +6,7 @@
 
     <groupId>fr.mrmicky</groupId>
     <artifactId>infinitejump</artifactId>
-    <version>1.3.0-lakuna.1</version>
+    <version>1.3.0-lakuna.2</version>
 
     <name>InfiniteJump</name>
 
@@ -61,7 +61,7 @@
 
     <repositories>
         <repository>
-            <id>spigot-repo</id>
+            <id>papermc-repo</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
         <repository>

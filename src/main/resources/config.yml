@@ -1,7 +1,10 @@
 # InfiniteJump configuration
 # by MrMicky
 
-UpdateChecker: true
+# Disabled by default in this fork: upstream is unmaintained and its last
+# Spigot release (1.3.1, binary-only) can never match this fork version,
+# so the check only produced a warning on every startup.
+UpdateChecker: false
 
 #Cooldown between each jump in ticks
 Cooldown: 0
