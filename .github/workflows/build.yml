@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        java-version: [8, 11, 17]
+        java-version: [21]
 
     steps:
       - name: Checkout repository
@@ -23,6 +23,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: ${{ matrix.java-version }}
+
+      - name: Build ReflexAPI stub jar
+        run: |
+          mvn -B -q dependency:get -Dartifact=io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT
+          PAPER_JAR=$(find ~/.m2 -name 'paper-api-1.21.1-R0.1-SNAPSHOT.jar' | head -1)
+          javac -cp "$PAPER_JAR" -d /tmp/reflex-stub-classes $(find libs/reflex-stub -name '*.java')
+          jar --create --file libs/ReflexAPI-stub.jar -C /tmp/reflex-stub-classes .
 
       - name: Build
         run: mvn -B package
