@@ -81,7 +81,7 @@ public final class InfiniteJump extends JavaPlugin {
 
         if (!ParticleUtils.isValidParticle(particle)) {
             getLogger().warning("Wrong particle type in the config: " + particle);
-            getConfig().set("Particles.Particle", "CRIT_MAGIC");
+            getConfig().set("Particles.Particle", "ENCHANTED_HIT");
         }
     }
 

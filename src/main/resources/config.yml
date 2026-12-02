@@ -17,7 +17,7 @@ Sound:
 
 Particles:
   Enable: true
-  Particle: CRIT_MAGIC
+  Particle: ENCHANTED_HIT
   Amount: 5
 
 Messages:

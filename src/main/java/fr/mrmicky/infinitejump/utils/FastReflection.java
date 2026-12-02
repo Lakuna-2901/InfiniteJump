@@ -14,7 +14,16 @@ public final class FastReflection {
     public static final String OBC_PACKAGE = "org.bukkit.craftbukkit";
     public static final String NMS_PACKAGE = "net.minecraft.server";
 
-    public static final String VERSION = Bukkit.getServer().getClass().getPackage().getName().substring(OBC_PACKAGE.length() + 1);
+    public static final String VERSION = extractVersion();
+
+    private static String extractVersion() {
+        String packageName = Bukkit.getServer().getClass().getPackage().getName();
+        // Since Paper 1.20.5 the CraftBukkit package is no longer versioned
+        // (it is exactly org.bukkit.craftbukkit), so there may be no suffix.
+        return packageName.length() > OBC_PACKAGE.length()
+                ? packageName.substring(OBC_PACKAGE.length() + 1)
+                : "";
+    }
 
     private FastReflection() {
         throw new UnsupportedOperationException();
